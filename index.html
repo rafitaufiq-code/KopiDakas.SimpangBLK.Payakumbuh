@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOPI DAKAS - Yang paling Memahami</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        /* Variables */
+        :root {
+            --blue-dark: #001f3f;
+            --blue-primary: #0056b3;
+            --blue-light: #4dabf7;
+            --red-primary: #e63946;
+            --red-dark: #c1121f;
+            --white: #ffffff;
+            --gray-light: #f4f4f9;
+            --text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--gray-light);
+            color: var(--text-dark);
+        }
+
+        /* Typography & Utilities */
+        .text-white { color: var(--white); }
+        .bg-blue-grad { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 100%); }
+        .bg-red-grad { background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%); }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;}
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 31, 63, 0.95);
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .nav-brand {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #fff;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--blue-light);
+            text-shadow: 0 0 8px var(--blue-light);
+        }
+        .cart-icon {
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+        }
+        .cart-icon:hover { transform: scale(1.1); }
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--red-primary);
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+        .hamburger {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 31, 63, 0.8), rgba(0, 86, 179, 0.8));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+        .hero-content {
+            animation: fadeIn 1s ease-in-out;
+        }
+        .logo-container {
+            background: var(--red-primary);
+            display: inline-block;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+        .main-logo {
+            width: 250px;
+            border-radius: 10px;
+        }
+        .tagline {
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .deskripsi {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .hero-buttons .btn {
+            margin: 5px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s all;
+        }
+        .btn-primary {
+            background: var(--red-primary);
+            color: var(--white);
+            box-shadow: 0 0 10px var(--red-primary);
+        }
+        .btn-primary:hover {
+            background: var(--red-dark);
+            box-shadow: 0 0 20px var(--red-primary);
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--blue-dark);
+            transform: translateY(-3px);
+        }
+        .btn-add {
+            background: var(--blue-dark);
+            color: var(--white);
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-add:hover {
+            background: var(--red-primary);
+        }
+        .btn-full { width: 100%; font-size: 1.2rem; margin-top: 20px;}
+
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 5%;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .menu-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .menu-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--blue-primary);
+        }
+        .menu-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .menu-info h3 { color: var(--blue-dark); font-size: 1.3rem; }
+        .menu-info p { color: #666; font-size: 0.9rem; margin: 10px 0; }
+        .menu-info .price { font-weight: 800; color: var(--red-primary); font-size: 1.2rem; }
+
+        /* Tutorial Section */
+        .tutorial-section {
+            padding: 80px 5%;
+            background: var(--white);
+        }
+        .step-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .step-box {
+            text-align: center;
+            padding: 20px;
+            width: 150px;
+            background: var(--gray-light);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .step-box:hover {
+            transform: scale(1.05);
+            background: var(--blue-light);
+            color: var(--white);
+        }
+        .step-box i { font-size: 2.5rem; color: var(--red-primary); margin-bottom: 10px; }
+        .step-box:hover i { color: var(--white); }
+
+        /* Footer */
+        footer {
+            background: var(--blue-dark);
+            color: var(--white);
+            padding: 50px 5% 20px;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .footer-col h3 { border-bottom: 2px solid var(--red-primary); padding-bottom: 10px; margin-bottom: 15px;}
+        .footer-col p { margin-bottom: 8px; font-size: 0.9rem; }
+        .footer-col i { color: var(--red-primary); width: 20px; }
+        .footer-bottom { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem;}
+
+        /* Modal Keranjang */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: var(--white);
+            margin: 2% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideDown 0.4s ease-out;
+        }
+        .close {
+            position: absolute; right: 20px; top: 20px;
+            font-size: 30px; font-weight: bold; color: #aaa; cursor: pointer;
+        }
+        .close:hover { color: var(--red-primary); }
+        .cart-items { margin: 20px 0; max-height: 250px; overflow-y: auto; padding-right: 10px;}
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #ddd; padding: 10px 0;
+        }
+        .qty-btn { background: #ddd; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px;}
+        .qty-btn:hover { background: var(--blue-primary); color: white;}
+        .btn-delete { background: var(--red-primary); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;}
+        .cart-summary { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; margin: 15px 0;}
+        .alert { padding: 15px; margin-bottom: 20px; border-radius: 5px; font-weight: bold; text-align: center;}
+        .alert-pickup { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .alert-delivery { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 15px; text-align: left;}
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--blue-dark);}
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit;
+        }
+        .qris-box { text-align: center; margin: 20px 0; padding: 15px; border: 2px dashed var(--blue-primary); border-radius: 10px;}
+        .qris-box img { width: 100%; max-width: 250px; border-radius: 10px;}
+
+        /* Toast Notification */
+        .toast {
+            visibility: hidden;
+            min-width: 250px; background-color: #333; color: #fff; text-align: center;
+            border-radius: 5px; padding: 16px; position: fixed; z-index: 3000;
+            left: 50%; bottom: 30px; transform: translateX(-50%);
+        }
+        .toast.show {
+            visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        /* Back to Top */
+        #backToTop {
+            display: none; position: fixed; bottom: 20px; right: 30px; z-index: 99;
+            font-size: 18px; border: none; outline: none; background-color: var(--blue-dark);
+            color: white; cursor: pointer; padding: 15px; border-radius: 50%; transition: 0.3s;
+        }
+        #backToTop:hover { background-color: var(--red-primary); }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+        /* Mobile Responsiveness */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                display: none; flex-direction: column; position: absolute;
+                top: 60px; left: 0; width: 100%; background: var(--blue-dark); padding: 20px 0;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero { margin-top: 50px; }
+            .tagline { font-size: 1.5rem; }
+            .main-logo { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">KOPI DAKAS</div>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#kopi">Menu Kopi</a></li>
+            <li><a href="#non-kopi">Non Kopi</a></li>
+            <li><a href="#tutorial">Cara Pesan</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <div class="logo-container">
+                <img src="180828.jpg" alt="Logo Kopi Dakas" class="main-logo">
+            </div>
+            <h2 class="tagline">Yang paling memahami </h2>
+            <p class="deskripsi">
+                Pesan kopi lebih mudah dan cepat!<br>
+                Order langsung lewat website.<br>
+                <strong>Minimal pesan 3 cup untuk layanan antar.</strong><br>
+                Jika pesan 1-2 cup, silakan ambil langsung di gerobak ya.
+            </p>
+            <div class="hero-buttons">
+                <a href="#kopi" class="btn btn-primary">Lihat Menu</a>
+                <button onclick="toggleCart()" class="btn btn-secondary">Keranjang Saya</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="kopi" class="menu-section bg-blue-grad">
+        <h2 class="section-title text-white">Varian Kopi</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="clsk183300.jpg" alt="Kopi Susu Clasic">
+                <div class="menu-info">
+                    <h3>Kopi Susu Clasic</h3>
+                    <p>Double Shoot Espresso</p>
+                    <span class="price">Rp 12.000</span>
+                    <button class="btn-add" onclick="addToCart('Kopi Susu Clasic', 12000)">Tambah</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="strg183047.jpg" alt="Kopi Susu Strong">
+                <div class="menu-info">
+                    <h3>Kopi Susu Strong</h3>
+                    <p>Balance Flavor</p>
+                    <span class="price">Rp 12.000</span>
+                    <button class="btn-add" onclick="addToCart('Kopi Susu Strong', 12000)">Tambah</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="sft185942.jpg" alt="Kopi Susu Soft">
+                <div class="menu-info">
+                    <h3>Kopi Susu Soft</h3>
+                    <p>Balance Sweet Flavor</p>
+                    <span class="price">Rp 12.000</span>
+                    <button class="btn-add" onclick="addToCart('Kopi Susu Soft', 12000)">Tambah</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="cld.jpg" alt="Cold Brew Peach">
+                <div class="menu-info">
+                    <h3>Cold Brew Peach</h3>
+                    <p>Tampilan Cup Special Edition</p>
+                    <span class="price">Rp 15.000</span>
+                    <button class="btn-add" onclick="addToCart('Cold Brew Peach', 15000)">Tambah</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="non-kopi" class="menu-section bg-red-grad">
+        <h2 class="section-title text-white">Varian Non Kopi</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img src="mc190701.jpg" alt="Matcha">
+                <div class="menu-info">
+                    <h3>Matcha</h3>
+                    <p>Rasa Matcha Premium</p>
+                    <span class="price">Rp 13.000</span>
+                    <button class="btn-add" onclick="addToCart('Matcha', 13000)">Tambah</button>
+                </div>
+            </div>
+            <div class="menu-card">
+                <img src="ckt.jpg" alt="Chocolate">
+                <div class="menu-info">
+                    <h3>Chocolate</h3>
+                    <p>Coklat Tebal & Lembut</p>
+                    <span class="price">Rp 13.000</span>
+                    <button class="btn-add" onclick="addToCart('Chocolate', 13000)">Tambah</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tutorial" class="tutorial-section">
+        <h2 class="section-title">Cara Memesan</h2>
+        <div class="step-container">
+            <div class="step-box"><i class="fas fa-mouse-pointer"></i><p>1. Pilih Menu</p></div>
+            <div class="step-box"><i class="fas fa-cart-plus"></i><p>2. Ke Keranjang</p></div>
+            <div class="step-box"><i class="fas fa-qrcode"></i><p>3. Scan QRIS</p></div>
+            <div class="step-box"><i class="fab fa-whatsapp"></i><p>4. Chat WA</p></div>
+            <div class="step-box"><i class="fas fa-motorcycle"></i><p>5. Tunggu / Ambil</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>KOPI DAKAS</h3>
+                <p>"Yang paling Memahami"</p>
+            </div>
+            <div class="footer-col">
+                <h3>Kontak Penjual</h3>
+                <p><i class="fas fa-user"></i> Rafi Taufiq</p>
+                <p><i class="fab fa-whatsapp"></i> 083144037835</p>
+            </div>
+            <div class="footer-col">
+                <h3>Sosial Media</h3>
+                <p><i class="fab fa-instagram"></i> @_rafi.taufiq14</p>
+                <p><i class="fab fa-instagram"></i> @Kopidakas</p>
+            </div>
+            <div class="footer-col">
+                <h3>Lokasi</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Simpang BLK Payakumbuh<br>(Dekat Miniso Payakumbuh)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 KOPI DAKAS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Pesanan</h2>
+            
+            <div id="cart-items" class="cart-items">
+                </div>
+            
+            <div class="cart-summary">
+                <p>Total Cup: <span id="total-cup">0</span></p>
+                <p>Total Harga: <strong id="total-price">Rp 0</strong></p>
+            </div>
+
+            <div id="delivery-alert" class="alert"></div>
+
+            <hr>
+
+            <form id="checkout-form">
+                <h3>Data Pembeli</h3>
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="cust-name" required placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="cust-wa" required placeholder="Contoh: 08123456789">
+                </div>
+                <div class="form-group" id="address-group" style="display: none;">
+                    <label>Alamat Pengiriman (Karena >= 3 Cup)</label>
+                    <textarea id="cust-address" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+                </div>
+                
+                <hr>
+
+                <h3>Pembayaran (QRIS ALL PAYMENT)</h3>
+                <div class="qris-box">
+                    <img src="Qr.jpg" alt="QRIS Kopi Dakas">
+                    <p>Scan QR code di atas untuk membayar</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full"><i class="fab fa-whatsapp"></i> Saya Sudah Bayar & Konfirmasi (WA)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Berhasil ditambahkan ke keranjang!</div>
+
+    <button onclick="window.scrollTo(0,0)" id="backToTop" title="Go to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        // Data Keranjang
+        let cart = JSON.parse(localStorage.getItem('kopiDakasCart')) || [];
+
+        // Format Rupiah
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        };
+
+        // Navbar & Hamburger Menu Mobile
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Menutup menu mobile saat link diklik
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fungsi Tambah ke Keranjang
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`${name} ditambahkan ke keranjang!`);
+        }
+
+        // Hapus Item
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        // Ganti Quantity (Tambah/Kurang)
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                removeFromCart(index);
+            } else {
+                saveCart();
+                updateCartUI();
+            }
+        }
+
+        // Simpan ke Local Storage
+        function saveCart() {
+            localStorage.setItem('kopiDakasCart', JSON.stringify(cart));
+        }
+
+        // Update UI Keranjang (Icon Count, List Items, Total, Delivery Alert)
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItemsDiv = document.getElementById('cart-items');
+            const totalCupEl = document.getElementById('total-cup');
+            const totalPriceEl = document.getElementById('total-price');
+            const alertDiv = document.getElementById('delivery-alert');
+            const addressGroup = document.getElementById('address-group');
+            const addressInput = document.getElementById('cust-address');
+
+            let totalCups = 0;
+            let totalPrice = 0;
+            cartItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888;">Keranjang masih kosong.</p>';
+                alertDiv.style.display = 'none';
+                addressGroup.style.display = 'none';
+                cartCount.textContent = '0';
+                totalCupEl.textContent = '0';
+                totalPriceEl.textContent = 'Rp 0';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                totalCups += item.qty;
+                totalPrice += (item.price * item.qty);
+
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div style="flex:1;">
+                            <strong>${item.name}</strong><br>
+                            <small>${formatRupiah(item.price)}</small>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                            <button class="btn-delete" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartCount.textContent = totalCups;
+            totalCupEl.textContent = totalCups;
+            totalPriceEl.textContent = formatRupiah(totalPrice);
+
+            // Aturan Delivery Logic
+            alertDiv.style.display = 'block';
+            if (totalCups >= 3) {
+                alertDiv.className = 'alert alert-delivery';
+                alertDiv.innerHTML = '<i class="fas fa-check-circle"></i> Pesanan memenuhi syarat <strong>Delivery Antar Alamat</strong>.';
+                addressGroup.style.display = 'block';
+                addressInput.setAttribute('required', 'true');
+            } else {
+                alertDiv.className = 'alert alert-pickup';
+                alertDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Pesanan di bawah 3 cup harus <strong>diambil langsung ke outlet</strong>.<br><small>Lokasi: Simpang BLK Payakumbuh, dekat Miniso</small>';
+                addressGroup.style.display = 'none';
+                addressInput.removeAttribute('required');
+                addressInput.value = ''; // Clear jika tidak jadi delivery
+            }
+        }
+
+        // Buka/Tutup Modal Keranjang
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.style.display === "block") {
+                modal.style.display = "none";
+            } else {
+                updateCartUI(); // Pastikan data fresh saat dibuka
+                modal.style.display = "block";
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "toast show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Checkout & WhatsApp Integration
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong, silakan pilih menu terlebih dahulu.");
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value;
+            const waNumber = document.getElementById('cust-wa').value;
+            const address = document.getElementById('cust-address').value;
+            
+            let totalCups = 0;
+            let totalPrice = 0;
+            let listMenuStr = "";
+
+            cart.forEach((item, index) => {
+                totalCups += item.qty;
+                totalPrice += (item.price * item.qty);
+                listMenuStr += `- ${item.name} (${item.qty} cup) : ${formatRupiah(item.price * item.qty)}\n`;
+            });
+
+            let message = `Halo Kak Rafi Taufiq,\nSaya ingin memesan kopi dari website KOPI DAKAS.\n\n`;
+            message += `*Nama:* ${name}\n`;
+            message += `*Nomor WA:* ${waNumber}\n\n`;
+            message += `*Pesanan:*\n${listMenuStr}\n`;
+            message += `*Total Cup:* ${totalCups}\n`;
+            message += `*Total Harga:* ${formatRupiah(totalPrice)}\n`;
+            message += `*Metode Pembayaran:* QRIS\n`;
+
+            if (totalCups >= 3) {
+                message += `*Alamat Pengiriman:*\n${address}\n`;
+            } else {
+                message += `*Alamat Pengiriman:* Ambil ke Outlet (Di bawah 3 Cup)\n`;
+            }
+
+            message += `\n*Status:* Sudah melakukan pembayaran QRIS.\n\nTerima kasih.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const sellerWA = "6283144037835"; // Format 62 untuk API WhatsApp
+            const waLink = `https://api.whatsapp.com/send?phone=${sellerWA}&text=${encodedMessage}`;
+
+            // Kosongkan keranjang setelah checkout sukses diarahkan
+            cart = [];
+            saveCart();
+            updateCartUI();
+            toggleCart();
+
+            // Arahkan ke WhatsApp
+            window.open(waLink, '_blank');
+        });
+
+        // Fitur Back to Top
+        const backToTopBtn = document.getElementById("backToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+
+        // Inisialisasi awal UI
+        updateCartUI();
+    </script>
+</body>
+</html>
